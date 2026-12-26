@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "predict-then-compile",
+            "type": "command",
+            "command": "node \"${extensionPath}${/}hooks${/}run-hook.js\"",
+            "timeout": 20000,
+            "description": "Check the tool call against a Predict-then-Compile policy and deny it if the policy blocks it or the check fails."
+          }
+        ]
+      }
+    ]
+  }
+}

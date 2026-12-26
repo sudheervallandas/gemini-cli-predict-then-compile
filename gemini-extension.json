@@ -1,0 +1,22 @@
+{
+  "name": "predict-then-compile",
+  "version": "0.1.0",
+  "description": "Checks each tool call against a Predict-then-Compile policy before it runs, and denies it if the policy blocks it or the check fails.",
+  "settings": [
+    {
+      "name": "Policy file",
+      "description": "Path to a Predict-then-Compile policy file (YAML or JSON). Leave empty to use the bundled coding-agent-starter policy.",
+      "envVar": "PTC_GEMINI_POLICY"
+    },
+    {
+      "name": "Python interpreter",
+      "description": "Python 3.9+ that has predict-then-compile installed, for example /path/to/venv/bin/python. Leave empty to use python3 or python from PATH (py -3 first on Windows).",
+      "envVar": "PTC_GEMINI_PYTHON"
+    },
+    {
+      "name": "Approval prompts",
+      "description": "Set to 1 to show Gemini CLI's approval prompt for calls the policy sends to a human, instead of denying them. Interactive sessions only. Leave empty to deny.",
+      "envVar": "PTC_GEMINI_ASK"
+    }
+  ]
+}
