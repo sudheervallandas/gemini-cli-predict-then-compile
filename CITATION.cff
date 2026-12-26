@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this Gemini CLI extension, please cite it as below."
+type: software
+title: "predict-then-compile for Gemini CLI"
+version: 0.1.0
+date-released: 2026-12-26
+license: Apache-2.0
+repository-code: "https://github.com/sudheervallandas/gemini-cli-predict-then-compile"
+authors:
+  - family-names: Vallandas
+    given-names: Sudheer Kumar
+    orcid: "https://orcid.org/0009-0007-6496-8618"
+    affiliation: "Independent Researcher"
+keywords:
+  - Gemini CLI
+  - Gemini CLI extension
+  - AI agent guardrails
+  - policy-as-code
+  - tool calls
+  - fail-closed
+abstract: >
+  A Gemini CLI extension that checks each tool call against a Predict-then-Compile
+  policy before the tool runs. A BeforeTool hook turns the tool name and arguments
+  into a risk record, applies a policy (the bundled coding-agent-starter unless
+  another is chosen), and allows or denies the call. Calls the policy sends to a
+  human are denied by default, or shown as Gemini CLI's normal approval prompt if
+  that setting is turned on. If anything goes wrong, such as a missing package,
+  an invalid policy or a timeout, the hook denies the call.
+references:
+  - type: software
+    title: "Predict-then-Compile"
+    authors:
+      - family-names: Vallandas
+        given-names: Sudheer Kumar
+        orcid: "https://orcid.org/0009-0007-6496-8618"
+    repository-code: "https://github.com/sudheervallandas/predict-then-compile"
